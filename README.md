@@ -75,3 +75,7 @@ is cheap and the downside isn't.
 
 Built with [docx](https://www.npmjs.com/package/docx). AI-assisted, human-directed: I set the
 requirements, reviewed every change, and nothing ships that the gate rejects.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
