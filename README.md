@@ -9,25 +9,24 @@ well and books an interview I can't survive is worse than no resume. So the hone
 part of the build, not a thing I remembered to do.
 
 ```
-node build-resume.js out.docx           # black — uploads and applications
-ACCENT=1F3864 node build-resume.js out.docx   # navy — print handouts only
+node build-resume.js out.docx           # black: uploads and applications
+ACCENT=1F3864 node build-resume.js out.docx   # navy: print handouts only
 sh gate.sh                              # must pass before anything ships
 ```
 
 ## What the gate checks
 
-Four fixtures. Every one was earned from a real defect in my own documents — none was invented
-in the abstract.
+Four fixtures. Each one came from a real defect I hit, not a hypothetical.
 
 | Fixture | What it catches | Where it came from |
 |---|---|---|
 | **Forbidden claims** | Skills the candidate can't currently demonstrate (`C++`, `Kubernetes`, `RAG`, `active clearance`, …) appearing anywhere in a generator | My first draft led with a full-stack capstone I can no longer access or discuss |
-| **Identity from profile** | Name and contact read from a gitignored `profile.json`, never inlined; rejects retired addresses | A privacy hook blocked my first commit — correctly |
+| **Identity from profile** | Name and contact read from a gitignored `profile.json`, never inlined; rejects retired addresses | A privacy hook blocked my first commit, correctly |
 | **Stale graduation year** | A superseded date surviving in any generator | My university profile said 2027 while my resume said 2028; recruiters cross-check |
 | **Builds** | Every generator builds a .docx from `profile.example.json` | Cheap, and it caught that this fixture itself had been pointing at files no longer in the repo |
 
-The gate is deliberately small. It tests what I told it to assert and is worth exactly that much —
-which is the whole point of the next section.
+The gate is deliberately small. It tests what I told it to assert and is worth exactly that much.
+That is the whole point of the next section.
 
 ## What the gate could not catch
 
@@ -37,8 +36,8 @@ It took more than one round to pass. The early rounds found fabricated claims an
 marked inactive, and the mechanical gate had passed those same documents.
 
 That is the finding worth keeping. A suite tests what you thought to assert; it has no opinion on
-whether you thought of the right things. Everything real came from the separation between the thing
-that generates and the thing that judges.
+whether you thought of the right things. The defects that mattered came from the separate reviewer,
+not from the gate.
 
 Three lessons I'd carry to any verification problem:
 
@@ -69,8 +68,8 @@ purpose: it is the thing the gate checks.
 
 Because employers ask for a document, and the one thing worse than an unattractive resume is one an
 applicant tracking system can't parse. Single column, real text, standard headings. The research on
-that is thinner than the internet suggests — the widely repeated claim that applicant systems reject
-75% of resumes traces to a 2012 sales pitch from a vendor that no longer exists — but parseability
+that is thinner than the internet suggests. The widely repeated claim that applicant systems reject
+75% of resumes traces to a 2012 sales pitch from a vendor that no longer exists. But parseability
 is cheap and the downside isn't.
 
 Built with [docx](https://www.npmjs.com/package/docx). AI-assisted, human-directed: I set the
