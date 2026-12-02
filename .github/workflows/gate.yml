@@ -1,0 +1,23 @@
+name: gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      # profile.json is gitignored, so CI builds from the example profile.
+      # npm runs the "prebuild" script (sh gate.sh) first; a failing gate stops the build.
+      - run: npm run build
+        env:
+          PROFILE: profile.example.json
