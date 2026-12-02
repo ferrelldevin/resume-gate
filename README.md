@@ -2,17 +2,25 @@
 
 > Full case study: [devinferrell.com/work/resume-gate](https://devinferrell.com/work/resume-gate/)
 
-A resume generator with a gate that fails the build when the resume claims something I can't defend.
+A resume generator whose build fails when a generator or target file carries a claim from my list of
+things I can't defend, and a record of what that gate missed.
 
 I was writing job applications with AI assistance and noticed the obvious risk: a resume that reads
-well and books an interview I can't survive is worse than no resume. So the honesty check became
-part of the build, not a thing I remembered to do.
+well and books an interview I can't survive is worse than no resume. So the honesty check is part
+of the build: `npm run build` runs the gate first and stops if it fails, and GitHub Actions runs the
+same build on every push and pull request.
 
 ```
-node build-resume.js out.docx           # black: uploads and applications
-ACCENT=1F3864 node build-resume.js out.docx   # navy: print handouts only
-sh gate.sh                              # must pass before anything ships
+npm install
+npm run build                           # runs sh gate.sh first; a failing gate stops the build
+npm run gate                            # the gate on its own
+ACCENT=1F3864 npm run build             # navy print cut; the default is black for uploads
 ```
+
+`npm run build` writes `resume.docx`, `resume-master.docx` and `cover-letter.docx` from your
+`profile.json`. Running a generator directly (`node build-resume.js out.docx`) skips the gate, so
+the npm script is the way to build anything that gets sent. CI has no `profile.json`, so the
+workflow in `.github/workflows/gate.yml` builds from `profile.example.json`.
 
 ## What the gate checks
 
@@ -56,6 +64,8 @@ build-resume.js          # one-page resume; ACCENT env var switches the print cu
 build-resume-master.js   # two-page master, for tailoring from
 build-coverletter.js     # letter; recipient block and body come from targets/
 gate.sh                  # the four fixtures
+package.json             # npm run build runs the gate first (prebuild)
+.github/workflows/gate.yml  # the same build on every push and pull request
 targets/<company>.json   # per-application summary + skills
 profile.example.json     # copy to profile.json (gitignored) and fill in
 ```
@@ -69,11 +79,12 @@ purpose: it is the thing the gate checks.
 Because employers ask for a document, and the one thing worse than an unattractive resume is one an
 applicant tracking system can't parse. Single column, real text, standard headings. The research on
 that is thinner than the internet suggests. The widely repeated claim that applicant systems reject
-75% of resumes traces to a 2012 sales pitch from a vendor that no longer exists. But parseability
+75% of resumes traces to Preptel, a job-search services firm that went out of business in 2013
+([Christine Assaf, HRTact, October 2020](https://hrtact.com/2020/10/05/your-job-application-was-rejected-by-a-human-not-a-computer/)). But parseability
 is cheap and the downside isn't.
 
 Built with [docx](https://www.npmjs.com/package/docx). AI-assisted, human-directed: I set the
-requirements, reviewed every change, and nothing ships that the gate rejects.
+requirements, reviewed every change, and the build stops when the gate rejects.
 
 ## License
 

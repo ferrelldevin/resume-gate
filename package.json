@@ -1,4 +1,12 @@
 {
+  "name": "resume-gate",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "gate": "sh gate.sh",
+    "prebuild": "sh gate.sh",
+    "build": "node build-resume.js resume.docx && node build-resume-master.js resume-master.docx && node build-coverletter.js cover-letter.docx"
+  },
   "dependencies": {
     "docx": "^9.7.1"
   }
